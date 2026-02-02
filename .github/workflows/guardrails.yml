@@ -1,0 +1,38 @@
+name: CI Guardrails Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PR Title Check
+        uses: test1-541273-v5ux/gha-ci-guardrails-pr-title-check@v1
+        with:
+          message: "PR title check"
+
+      - name: License Header Check
+        uses: test1-541273-v5ux/gha-ci-guardrails-license-check@v1
+        with:
+          message: "License header check"
+
+      - name: Changelog Guard
+        uses: test1-541273-v5ux/gha-ci-guardrails-changelog-guard@v1
+        with:
+          message: "Changelog guard"
+
+      - name: Dependency Gate
+        uses: test1-541273-v5ux/gha-ci-guardrails-dependency-gate@v1
+        with:
+          message: "Dependency gate"
+
+      - name: Branch Policy
+        uses: test1-541273-v5ux/gha-ci-guardrails-branch-policy@v1
+        with:
+          message: "Branch policy guard"
